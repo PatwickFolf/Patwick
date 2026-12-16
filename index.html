@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=87f72820">
+  <link rel="stylesheet" href="styles.css?v=bae76307">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -87,56 +87,123 @@
 
     <section class="projects" id="projects">
       <h2 class="section-title"><span>Projects</span></h2>
+      <p class="projects__hint">Click a project to see the full details.</p>
 
-      <article class="project">
-        <div class="project__media project__media--image">
-          <img src="assets/codename-pathwake.png" alt="Codename Pathwake">
-        </div>
-        <div class="project__body">
-          <p class="project__meta">Game · Godot · In development</p>
-          <h3>Codename Pathwake</h3>
-          <p>An original game currently in development in the Godot engine.</p>
-          <ul>
-            <li>All art, music and other assets will be made by people, with no AI-generated assets</li>
-            <li>Some of the code will be written with the help of Claude Code</li>
-            <li>More details will be shared closer to release</li>
-          </ul>
-        </div>
-      </article>
+      <div class="tiles">
+        <button class="tile" type="button" data-open="pathwake" aria-haspopup="dialog">
+          <div class="tile__art tile__art--image"><img src="assets/codename-pathwake.png" alt=""></div>
+          <div class="tile__body">
+            <p class="project__meta">Game · Godot · In development</p>
+            <h3>Codename Pathwake</h3>
+            <p>An original game in development in Godot, with all assets made by people.</p>
+            <span class="tile__more">View details <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
 
-      <article class="project">
+        <button class="tile" type="button" data-open="access" aria-haspopup="dialog">
+          <div class="tile__art tile__art--access" aria-hidden="true">
+            <div class="mini">
+              <div class="mini__node"><svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></div>
+              <div class="mini__link"><b class="packet packet--h"></b></div>
+              <div class="mini__node"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
+            </div>
+          </div>
+          <div class="tile__body">
+            <p class="project__meta">App · Android · Windows</p>
+            <h3>Project Access</h3>
+            <p>An ultra-low-latency remote desktop and game streaming system, from Windows PC to Android.</p>
+            <span class="tile__more">View details <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Detail: Pathwake -->
+    <dialog class="detail" id="detail-pathwake" aria-labelledby="pw-title">
+      <button class="detail__close" type="button" aria-label="Close">×</button>
+      <img class="detail__hero" src="assets/codename-pathwake.png" alt="Codename Pathwake">
+      <p class="project__meta">Game · Godot · In development</p>
+      <h2 id="pw-title" class="detail__title">Codename Pathwake</h2>
+      <p class="detail__lede">An original game currently in development in the Godot engine. It's still early, so most of the details are being kept private until the game is ready to be shown.</p>
+
+      <h4>What I can share</h4>
+      <ul>
+        <li><strong>Engine:</strong> Godot.</li>
+        <li><strong>Human-made assets:</strong> all art, music and other assets will be made by people. No AI-generated assets will be used.</li>
+        <li><strong>Development:</strong> some of the code will be written with the help of Claude Code.</li>
+        <li><strong>Status:</strong> pre-alpha. More details will be shared closer to release.</li>
+      </ul>
+    </dialog>
+
+    <!-- Detail: Project Access -->
+    <dialog class="detail" id="detail-access" aria-labelledby="pa-title">
+      <button class="detail__close" type="button" aria-label="Close">×</button>
+      <p class="project__meta">App · Android · Windows</p>
+      <h2 id="pa-title" class="detail__title">Project Access</h2>
+      <p class="detail__lede">An ultra-low-latency remote desktop and game streaming system. A Windows PC captures and encodes its screen on the GPU and streams it over a custom protocol to an Android device, which sends keyboard, mouse, touch and gamepad input back in real time.</p>
+
+      <div class="detail__grid">
         <div class="project__media project__media--diagram" role="img" aria-label="Diagram: a Windows host streams over UDP to an Android client; a rendezvous/STUN server connects the two across NAT">
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></div>
-            <div><span>Host</span><strong>Windows PC</strong><small>Captures the screen and encodes it on the GPU (NVENC / AMF / QSV)</small></div>
+            <div><span>Host</span><strong>Windows PC</strong><small>Captures the screen and encodes it on the GPU</small></div>
           </div>
-          <div class="link"><i><b class="packet"></b></i><em>Encrypted UDP · Video, Opus audio, input</em></div>
+          <div class="link"><i><b class="packet"></b></i><em>Encrypted UDP · Video, audio, input</em></div>
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
-            <div><span>Client</span><strong>Android</strong><small>Hardware-decodes the stream and sends back touch, keyboard and gamepad input</small></div>
+            <div><span>Client</span><strong>Android</strong><small>Decodes, displays and sends input back</small></div>
           </div>
           <div class="node node--mid">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
-            <div><span>Rendezvous</span><strong>STUN server</strong><small>Helps the host and client find each other and connect directly across NAT</small></div>
+            <div><span>Rendezvous</span><strong>STUN server</strong><small>Introduces the two, never relays the stream</small></div>
           </div>
         </div>
-        <div class="project__body">
-          <p class="project__meta">App · Android · Windows</p>
-          <h3>Project Access</h3>
-          <p>An ultra-low-latency remote desktop and game streaming system. A Windows host captures, encodes and streams its screen over a custom protocol to an Android client, which sends input back in real time.</p>
+
+        <div class="detail__sections">
+          <h4>Capture &amp; encoding</h4>
           <ul>
-            <li>Hardware video encoding in H.264, HEVC and AV1 on NVIDIA (NVENC), AMD (AMF) and Intel (QSV) GPUs, with 10-bit HDR and 4:4:4 color support</li>
-            <li>Custom UDP streaming protocol with Reed-Solomon forward error correction to recover lost packets without waiting for resends</li>
-            <li>End-to-end encryption with X25519 key exchange and ChaCha20-Poly1305 (libsodium)</li>
-            <li>Virtual display driver, so headless or monitor-less PCs can still be streamed</li>
-            <li>Keyboard, mouse and virtual gamepad input injection on the host</li>
-            <li>Automatic discovery on the local network via mDNS, plus a self-hostable rendezvous/STUN server for connecting over the internet</li>
-            <li>Native Android client in Kotlin and Jetpack Compose, using MediaCodec hardware decoding and shared C++ code over JNI</li>
-            <li>Protocol unit tests and benchmarks, built with CMake</li>
+            <li>Screen capture with DXGI Desktop Duplication in Direct3D 11, including FP16 HDR surfaces.</li>
+            <li>Color conversion runs on the GPU in HLSL compute shaders, so frames never round-trip through the CPU.</li>
+            <li>Hardware encoding in H.264, HEVC and AV1 on NVIDIA (NVENC), AMD (AMF) and Intel (QSV / oneVPL), with 10-bit HDR and 4:4:4 color.</li>
+            <li>System audio captured with WASAPI loopback and encoded with Opus.</li>
+          </ul>
+
+          <h4>Networking &amp; security</h4>
+          <ul>
+            <li>Custom streaming protocol over UDP, with Reed-Solomon forward error correction so lost packets are rebuilt instead of resent.</li>
+            <li>End-to-end encryption using X25519 key exchange and ChaCha20-Poly1305 via libsodium.</li>
+            <li>Devices are paired and trusted by key fingerprint.</li>
+            <li>Automatic discovery on the local network with mDNS.</li>
+          </ul>
+
+          <h4>Remote access without port forwarding</h4>
+          <ul>
+            <li>A self-hostable rendezvous server tells each side the other's public address so they can punch a direct UDP path through NAT.</li>
+            <li>The same port answers STUN Binding requests (RFC 5389), so one small server does both jobs.</li>
+            <li>It never relays video or input, so all traffic stays peer-to-peer.</li>
+          </ul>
+
+          <h4>Host integration</h4>
+          <ul>
+            <li>A virtual display driver (IddCx) gives headless or monitor-less PCs a screen to stream.</li>
+            <li>Keyboard and mouse input injected with SendInput; virtual Xbox controllers through ViGEmBus.</li>
+          </ul>
+
+          <h4>Android client</h4>
+          <ul>
+            <li>Native app in Kotlin with Jetpack Compose.</li>
+            <li>Hardware decoding with MediaCodec, sharing the C++ protocol code over JNI and the NDK.</li>
+            <li>Touch, keyboard and physical gamepad support.</li>
+          </ul>
+
+          <h4>Tooling</h4>
+          <ul>
+            <li>C++20 with CMake, Gradle for Android.</li>
+            <li>Protocol unit tests and benchmarks.</li>
           </ul>
         </div>
-      </article>
-    </section>
+      </div>
+    </dialog>
 
     <section class="contact" id="contact">
       <h2 class="section-title"><span>Contact</span></h2>
@@ -199,7 +266,7 @@
   </script>
   <script>
     // Reveal-on-scroll animations
-    const revealEls = document.querySelectorAll('.section-title, .project, .contact__lede, .form');
+    const revealEls = document.querySelectorAll('.section-title, .tile, .contact__lede, .form');
     revealEls.forEach(el => el.classList.add('reveal'));
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
@@ -209,6 +276,31 @@
     } else {
       revealEls.forEach(el => el.classList.add('is-in'));
     }
+  </script>
+  <script>
+    // Project detail dialogs
+    const dialogs = { pathwake: document.getElementById('detail-pathwake'), access: document.getElementById('detail-access') };
+    function openDetail(key) {
+      const d = dialogs[key]; if (!d || d.open) return;
+      d.showModal(); d.scrollTop = 0;
+      history.replaceState(null, '', '#' + key);
+    }
+    function closeDetail(d) {
+      d.classList.add('is-closing');
+      setTimeout(() => { d.classList.remove('is-closing'); d.close(); }, 220);
+    }
+    document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => openDetail(b.dataset.open)));
+    Object.values(dialogs).forEach(d => {
+      d.querySelector('.detail__close').addEventListener('click', () => closeDetail(d));
+      d.addEventListener('click', e => {
+        if (e.target !== d) return;
+        const r = d.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDetail(d);
+      });
+      d.addEventListener('cancel', e => { e.preventDefault(); closeDetail(d); });
+      d.addEventListener('close', () => history.replaceState(null, '', location.pathname));
+    });
+    if (dialogs[location.hash.slice(1)]) openDetail(location.hash.slice(1));
   </script>
 </body>
 </html>
