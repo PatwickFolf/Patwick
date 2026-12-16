@@ -110,13 +110,17 @@
           body: new FormData(form),
           headers: { Accept: 'application/json' }
         });
-        if (!res.ok) throw new Error();
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          const msg = (data.errors || []).map(err => err.message).join(' ');
+          throw new Error(msg);
+        }
         form.reset();
         status.classList.add('is-ok');
         status.textContent = 'Thanks, your message was sent.';
-      } catch {
+      } catch (err) {
         status.classList.add('is-error');
-        status.textContent = 'Something went wrong. Please try again.';
+        status.textContent = err.message || 'Something went wrong. Please try again.';
       } finally {
         button.disabled = false;
       }
