@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patwick — Portfolio</title>
+  <meta name="description" content="Portfolio of Patwick, game developer and systems programmer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <header class="header">
+    <a class="logo" href="#top"><span class="h1__name">Patwick</span><span class="h1__dot">.</span></a>
+    <nav class="nav">
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1><span class="h1__name">Patwick</span><span class="h1__dot">.</span></h1>
+      <p class="hero__lede">Game developer and systems programmer working in C++, Kotlin and Godot.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#projects">View projects</a>
+        <a class="btn btn--ghost" href="#contact">Contact</a>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <h2 class="section-title">Projects</h2>
+
+      <article class="project">
+        <div class="project__media project__media--image">
+          <img src="assets/codename-pathwake.png" alt="Codename Pathwake">
+        </div>
+        <div class="project__body">
+          <p class="project__meta">Game · Godot · In development</p>
+          <h3>Codename Pathwake</h3>
+          <p>An original game currently in development. All assets will be human-made, and some of the code will be written with Claude Code.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project__media project__media--diagram" aria-label="Diagram: Windows host to rendezvous server to Android client">
+          <div class="node"><span>Host</span><strong>Windows PC</strong></div>
+          <div class="link"></div>
+          <div class="node node--mid"><span>Rendezvous</span><strong>STUN server</strong></div>
+          <div class="link"></div>
+          <div class="node"><span>Client</span><strong>Android</strong></div>
+        </div>
+        <div class="project__body">
+          <p class="project__meta">Systems · C++20 · Kotlin</p>
+          <h3>Project Access</h3>
+          <p>An ultra-low-latency remote desktop. A Windows host captures, encodes and streams the screen over a custom protocol to an Android client.</p>
+          <ul>
+            <li>Hardware video encoding on NVIDIA (NVENC), AMD (AMF) and Intel (QSV)</li>
+            <li>Custom streaming protocol over UDP, with unit tests and benchmarks</li>
+            <li>Virtual display driver for headless machines</li>
+            <li>Self-hostable rendezvous/STUN server for NAT traversal</li>
+            <li>Native Android client in Kotlin with Opus audio</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <form class="form" action="https://formspree.io/f/xyejpgyr" method="POST">
+        <div class="form__row">
+          <label>Name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+        </div>
+        <label>Message
+          <textarea name="message" rows="6" required></textarea>
+        </label>
+        <input type="text" name="_gotcha" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form__foot">
+          <button class="btn btn--primary" type="submit">Send message</button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Patwick</p>
+  </footer>
+
+  <script>
+    const form = document.querySelector('.form');
+    const status = form.querySelector('.form__status');
+    const button = form.querySelector('button');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      button.disabled = true;
+      status.className = 'form__status';
+      status.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        });
+        if (!res.ok) throw new Error();
+        form.reset();
+        status.classList.add('is-ok');
+        status.textContent = 'Thanks, your message was sent.';
+      } catch {
+        status.classList.add('is-error');
+        status.textContent = 'Something went wrong. Please try again.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
