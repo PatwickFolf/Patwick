@@ -39,9 +39,6 @@ h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; }
   background: linear-gradient(100deg, #ffffff 0%, #e4d6ff 40%, #a98bf0 75%, var(--cyan) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 30px 0 38px; }
-.chips li { padding: 7px 14px; font-size: .85rem; font-weight: 600; color: var(--muted);
-  border: 1px solid var(--line); border-radius: 999px; background: rgba(110, 75, 176, .14); }
 .hero::before { content: ""; position: absolute; left: -60px; top: 40px; width: 620px; height: 300px; z-index: -1;
   background: radial-gradient(closest-side, rgba(110, 75, 176, .45), rgba(92, 225, 230, .10) 60%, transparent);
   filter: blur(30px); }
@@ -130,8 +127,6 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 }
 
 /* Chip icons */
-.chips li { display: inline-flex; align-items: center; gap: 8px; }
-.chips img, .chips svg { width: 16px; height: 16px; flex: none; }
 
 /* Side flair */
 .flair { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
@@ -155,8 +150,8 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 .hero { text-align: center; }
 .hero::before { left: 50%; transform: translateX(-50%); }
 .hero__title { margin-inline: auto; }
-.hero__lede { margin: 24px auto 0; max-width: 720px; }
-.chips, .actions { justify-content: center; }
+.hero__lede { margin: 24px auto 40px; max-width: 720px; }
+.actions { justify-content: center; }
 .section-title { justify-content: center; }
 .section-title::before { content: ""; flex: 1; height: 1px; background: linear-gradient(270deg, rgba(92, 225, 230, .6), rgba(110, 75, 176, .25) 40%, transparent); }
 .section-title span { background: linear-gradient(100deg, #ffffff 0%, #e4d6ff 35%, #a98bf0 70%, var(--cyan) 100%); -webkit-background-clip: text; background-clip: text; }
@@ -176,17 +171,10 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 
 /* ---------- More animations ---------- */
 /* Hero entrance, staggered */
-.hero__title, .hero__lede, .chips li, .hero .actions { opacity: 0; animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards; }
+.hero__title, .hero__lede, .hero .actions { opacity: 0; animation: rise .9s cubic-bezier(.2, .7, .2, 1) forwards; }
 .hero__title { animation-delay: .05s; }
 .hero__lede { animation-delay: .25s; }
-.chips li:nth-child(1) { animation-delay: .40s; }
-.chips li:nth-child(2) { animation-delay: .46s; }
-.chips li:nth-child(3) { animation-delay: .52s; }
-.chips li:nth-child(4) { animation-delay: .58s; }
-.chips li:nth-child(5) { animation-delay: .64s; }
-.chips li:nth-child(6) { animation-delay: .70s; }
-.chips li:nth-child(7) { animation-delay: .76s; }
-.hero .actions { animation-delay: .9s; }
+.hero .actions { animation-delay: .5s; }
 @keyframes rise { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
 
 /* Shimmering gradient text */
@@ -203,10 +191,6 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 @keyframes dot-pulse { 0%, 100% { text-shadow: 0 0 0 rgba(92, 225, 230, 0); } 50% { text-shadow: 0 0 18px rgba(92, 225, 230, .9); } }
 
 /* Chips hover */
-.chips li { transition: transform .2s, border-color .2s, box-shadow .2s, color .2s; }
-.chips li:hover { transform: translateY(-3px); border-color: rgba(92, 225, 230, .5); box-shadow: 0 6px 18px rgba(92, 225, 230, .18); color: var(--text); }
-.chips li img, .chips li svg { transition: transform .3s; }
-.chips li:hover img, .chips li:hover svg { transform: rotate(-12deg) scale(1.15); }
 
 /* Button glow pulse */
 .btn--primary { position: relative; animation: btn-glow 3s ease-in-out infinite; }
@@ -253,7 +237,7 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 .form label:focus-within { color: var(--cyan); }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__title, .hero__lede, .chips li, .hero .actions { opacity: 1; animation: none; }
+  .hero__title, .hero__lede, .hero .actions { opacity: 1; animation: none; }
   .reveal, .project.reveal .project__body, .project.reveal .project__media { opacity: 1; transform: none; transition: none; }
   .section-title.reveal::before, .section-title.reveal::after { transform: none; }
   .hero__title span:first-child, .section-title span, .logo .h1__name, .h1__dot, .btn--primary, .node, .packet { animation: none; }
