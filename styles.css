@@ -172,25 +172,7 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 .px:nth-child(3n+1) { animation-duration: 6.5s, 7s; animation-direction: normal, reverse; }
 .px:nth-child(4n) { animation-duration: 3.5s, 10s; }
 @keyframes float { 0%, 100% { transform: translate(0, 0); } 33% { transform: translate(4px, -10px); } 66% { transform: translate(-3px, 6px); } }
-.shoot { position: absolute; top: 0; width: 120px; height: 2px; border-radius: 2px; opacity: 0;
-  background: linear-gradient(90deg, transparent, rgba(92, 225, 230, .9)); }
-.shoot--l { left: 2%; animation: shoot-l 11s ease-in infinite 2s; }
-.shoot--r { right: 2%; animation: shoot-r 13s ease-in infinite 7s;
-  background: linear-gradient(270deg, transparent, rgba(169, 139, 240, .9)); }
-@keyframes shoot-l {
-  0% { opacity: 0; transform: translate(0, 12vh) rotate(25deg); }
-  2% { opacity: 1; }
-  9% { opacity: 0; transform: translate(14vw, 32vh) rotate(25deg); }
-  100% { opacity: 0; transform: translate(14vw, 32vh) rotate(25deg); }
-}
-@keyframes shoot-r {
-  0% { opacity: 0; transform: translate(0, 55vh) rotate(-25deg); }
-  2% { opacity: 1; }
-  9% { opacity: 0; transform: translate(-14vw, 75vh) rotate(-25deg); }
-  100% { opacity: 0; transform: translate(-14vw, 75vh) rotate(-25deg); }
-}
-@media (max-width: 860px) { .shoot { display: none; } }
-@media (prefers-reduced-motion: reduce) { .px, .shoot { animation: none !important; } .shoot { display: none; } }
+@media (prefers-reduced-motion: reduce) { .px { animation: none !important; } }
 
 /* ---------- More animations ---------- */
 /* Hero entrance, staggered */
@@ -265,9 +247,6 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 .node__icon { transition: transform .3s; }
 .node:hover .node__icon { transform: scale(1.1) rotate(-6deg); }
 
-/* Extra shooting stars */
-.shoot--l.shoot--2 { left: 6%; animation-duration: 15s; animation-delay: 9s; }
-.shoot--r.shoot--2 { right: 7%; animation-duration: 17s; animation-delay: 4s; }
 
 /* Form focus */
 .form label { transition: color .2s; }
