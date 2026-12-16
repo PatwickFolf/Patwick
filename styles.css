@@ -33,8 +33,15 @@ h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; }
 .nav a:hover { color: var(--text); }
 
 /* Hero */
-.hero { padding: 70px 0 90px; }
-.hero { position: relative; }
+.hero { padding: 110px 0 130px; position: relative; }
+.hero__title { max-width: 860px; font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; }
+.hero__title span:first-child {
+  background: linear-gradient(100deg, #ffffff 0%, #e4d6ff 40%, #a98bf0 75%, var(--cyan) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 30px 0 38px; }
+.chips li { padding: 7px 14px; font-size: .85rem; font-weight: 600; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(110, 75, 176, .14); }
 .hero::before { content: ""; position: absolute; left: -60px; top: 40px; width: 620px; height: 300px; z-index: -1;
   background: radial-gradient(closest-side, rgba(110, 75, 176, .45), rgba(92, 225, 230, .10) 60%, transparent);
   filter: blur(30px); }
