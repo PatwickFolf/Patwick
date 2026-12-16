@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=51a0de3f">
+  <link rel="stylesheet" href="styles.css?v=7c381bd0">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -103,7 +103,7 @@
           <div class="tile__body">
             <p class="project__meta">App · Android · Windows</p>
             <h3>Raw Remote Desktop</h3>
-            <p>An ultra-low-latency remote desktop and game streaming system, from Windows PC to Android.</p>
+            <p>Low-latency remote desktop that streams a Windows PC to an Android phone or tablet at up to 1440p and 120 fps, over its own encrypted protocol.</p>
             <span class="tile__more">View details <span aria-hidden="true">→</span></span>
           </div>
         </button>
@@ -132,18 +132,25 @@
       <button class="detail__close" type="button" aria-label="Close">×</button>
       <p class="project__meta">App · Android · Windows</p>
       <h2 id="rrd-title" class="detail__title">Raw Remote Desktop</h2>
-      <p class="detail__lede">An ultra-low-latency remote desktop and game streaming system. A Windows PC captures and encodes its screen on the GPU and streams it over a custom protocol to an Android device, which sends keyboard, mouse, touch and gamepad input back in real time.</p>
+      <p class="detail__lede">Raw Remote Desktop (RRD) streams a Windows PC to an Android phone or tablet with very low latency, at up to 2560×1440 and 120 fps. It's built from scratch with its own network protocol, with no WebRTC, Electron, Flutter or off-the-shelf streaming stack. Three programs share one protocol: a Windows host app, an Android client app and an optional rendezvous server.</p>
+
+      <div class="stats">
+        <div class="stat"><strong>120 fps</strong><span>at up to 2560×1440</span></div>
+        <div class="stat"><strong>0%</strong><span>packet loss, measured at 1440p / 120 fps on a home network</span></div>
+        <div class="stat"><strong>6,814</strong><span>automated test checks, all passing</span></div>
+        <div class="stat"><strong>~27k</strong><span>lines of C++ and Kotlin</span></div>
+      </div>
 
       <div class="detail__grid">
-        <div class="project__media project__media--diagram" role="img" aria-label="Diagram: a Windows host streams over UDP to an Android client; a rendezvous/STUN server connects the two across NAT">
+        <div class="project__media project__media--diagram" role="img" aria-label="Diagram: a Windows host streams encrypted UDP to an Android client; a rendezvous/STUN server helps them connect across NAT but never relays the stream">
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></div>
-            <div><span>Host</span><strong>Windows PC</strong><small>Captures the screen and encodes it on the GPU</small></div>
+            <div><span>Host</span><strong>Windows PC</strong><small>Captures and encodes the screen on the GPU, injects input</small></div>
           </div>
           <div class="link"><i><b class="packet"></b></i><em>Encrypted UDP · Video, audio, input</em></div>
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
-            <div><span>Client</span><strong>Android</strong><small>Decodes, displays and sends input back</small></div>
+            <div><span>Client</span><strong>Android</strong><small>Hardware-decodes the stream, sends touch, keys, gamepad and mic</small></div>
           </div>
           <div class="node node--mid">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
@@ -152,46 +159,93 @@
         </div>
 
         <div class="detail__sections">
+          <h4>Highlights</h4>
+          <ul>
+            <li>120 fps desktop streaming, with hardware encoding on the PC and hardware decoding on the tablet.</li>
+            <li>Secure PIN pairing with modern cryptography (PAKE plus authenticated encryption).</li>
+            <li>Works on the local network out of the box, and over the internet through NAT traversal.</li>
+            <li>Full touch, keyboard, mouse, gamepad and microphone support.</li>
+            <li>Multi-monitor switching with a three-finger swipe.</li>
+            <li>Runs with admin rights through Task Scheduler, so it can control elevated windows like Task Manager.</li>
+            <li>Live dashboard with resolution, frame rate, bitrate and round-trip graphs.</li>
+          </ul>
+
           <h4>Capture &amp; encoding</h4>
           <ul>
-            <li>Screen capture with DXGI Desktop Duplication in Direct3D 11, including FP16 HDR surfaces.</li>
-            <li>Color conversion runs on the GPU in HLSL compute shaders, so frames never round-trip through the CPU.</li>
-            <li>Hardware encoding in H.264, HEVC and AV1 on NVIDIA (NVENC), AMD (AMF) and Intel (QSV / oneVPL), with 10-bit HDR and 4:4:4 color.</li>
-            <li>System audio captured with WASAPI loopback and encoded with Opus.</li>
+            <li>Screen capture with DXGI Desktop Duplication (DuplicateOutput1) in Direct3D 11.</li>
+            <li>Color conversion on the GPU in HLSL compute shaders (cs_5_0), compiled at runtime.</li>
+            <li>Three hardware encoders behind one interface: NVIDIA NVENC, AMD AMF and Intel Quick Sync (oneVPL).</li>
+            <li>HEVC (including 10-bit and 4:4:4), AV1 and H.264, with HDR support.</li>
+            <li>A multithreaded real-time pipeline: capture, color conversion, encode and send run as separate stages, with timing statistics (average, p95, max).</li>
           </ul>
 
-          <h4>Networking &amp; security</h4>
+          <h4>Audio</h4>
           <ul>
-            <li>Custom streaming protocol over UDP, with Reed-Solomon forward error correction so lost packets are rebuilt instead of resent.</li>
-            <li>End-to-end encryption using X25519 key exchange and ChaCha20-Poly1305 via libsodium.</li>
-            <li>Devices are paired and trusted by key fingerprint.</li>
-            <li>Automatic discovery on the local network with mDNS.</li>
+            <li>PC audio captured with WASAPI loopback and encoded with Opus.</li>
+            <li>Microphone audio from the tablet played back on the PC.</li>
+            <li>Low-latency playback and mic capture on Android with AAudio in C++ through the NDK.</li>
           </ul>
 
-          <h4>Remote access without port forwarding</h4>
+          <h4>Networking</h4>
           <ul>
-            <li>A self-hostable rendezvous server tells each side the other's public address so they can punch a direct UDP path through NAT.</li>
-            <li>The same port answers STUN Binding requests (RFC 5389), so one small server does both jobs.</li>
-            <li>It never relays video or input, so all traffic stays peer-to-peer.</li>
+            <li>A custom UDP streaming protocol, designed and implemented from scratch.</li>
+            <li>Reed-Solomon forward error correction over GF(2<sup>8</sup>) with a Cauchy matrix, so lost packets are rebuilt instead of resent.</li>
+            <li>Adaptive bitrate with a built-in connection speed test and live loss and round-trip feedback.</li>
+            <li>Automatic discovery with mDNS/DNS-SD on Windows (DnsServiceRegister) and Android (NsdManager).</li>
+            <li>NAT traversal with UPnP, NAT-PMP, STUN and UDP hole punching through a self-hostable rendezvous server that never relays the stream.</li>
           </ul>
 
-          <h4>Host integration</h4>
+          <h4>Security</h4>
           <ul>
-            <li>A virtual display driver (IddCx) gives headless or monitor-less PCs a screen to stream.</li>
-            <li>Keyboard and mouse input injected with SendInput; virtual Xbox controllers through ViGEmBus.</li>
+            <li>Pairing with a 6-digit PIN using the CPace PAKE over ristretto255 (libsodium).</li>
+            <li>All traffic encrypted with ChaCha20-Poly1305; sealed boxes and BLAKE2 hashing.</li>
+            <li>Device keys stored in the Android Keystore.</li>
+            <li>The debug log never records typed text.</li>
+            <li>A security audit was done, and its fixes are in place.</li>
+          </ul>
+
+          <h4>Windows host app</h4>
+          <ul>
+            <li>A hand-written Win32 GUI with tabs, a tray icon, notifications, per-monitor DPI scaling and dark mode.</li>
+            <li>A custom-drawn status dashboard rendered with GDI+ into a double-buffered surface, with live sparkline graphs.</li>
+            <li>COM: Task Scheduler for elevation without a UAC prompt on each launch, UI Automation to open the tablet keyboard automatically when a text field is focused, and UPnP port mapping.</li>
+            <li>Windows security: UAC and UIPI, SDDL security descriptors, integrity labels, named kernel events, a single-instance mutex and firewall rules.</li>
+          </ul>
+
+          <h4>Input</h4>
+          <ul>
+            <li>Mouse and keyboard injection with SendInput, and multi-touch injection with InjectTouchInput.</li>
+            <li>Virtual Xbox 360 and DualShock 4 controllers through ViGEm.</li>
+            <li>Android gesture recognition with haptic feedback, including a three-finger swipe to switch monitors.</li>
           </ul>
 
           <h4>Android client</h4>
           <ul>
-            <li>Native app in Kotlin with Jetpack Compose.</li>
-            <li>Hardware decoding with MediaCodec, sharing the C++ protocol code over JNI and the NDK.</li>
-            <li>Touch, keyboard and physical gamepad support.</li>
+            <li>Kotlin and Jetpack Compose with Material 3, light and dark themes and an edge-to-edge layout.</li>
+            <li>Hardware video decoding with AMediaCodec in C++ through the NDK, with vendor-specific low-latency decoder modes (Qualcomm, MediaTek, HiSilicon and others).</li>
+            <li>A JNI bridge between Kotlin and the shared native code.</li>
+            <li>Runtime permissions, including Android 17's new local network permission, plus gamepad and keyboard handling.</li>
           </ul>
 
-          <h4>Tooling</h4>
+          <h4>Virtual display driver</h4>
           <ul>
-            <li>C++20 with CMake, Gradle for Android.</li>
-            <li>Protocol unit tests and benchmarks.</li>
+            <li>An IddCx (Indirect Display Driver) virtual monitor in C++ (UMDF), so PCs without a monitor still have a screen to stream.</li>
+            <li>INF packaging and a test-signing setup.</li>
+          </ul>
+
+          <h4>Build &amp; testing</h4>
+          <ul>
+            <li>About 23,000 lines of C++ and 3,800 lines of Kotlin, built with CMake and MSBuild on Windows and Gradle (Kotlin DSL) on Android, with build flavors and APK signing.</li>
+            <li>PowerShell automation for admin setup, firewall rules, driver install and signing keys.</li>
+            <li>6,814 automated test checks, a fuzzer for the network parsers built with AddressSanitizer, and a benchmark tool.</li>
+            <li>A tool that renders the UI to PNG files for visual checks without running the app.</li>
+          </ul>
+
+          <h4>Status</h4>
+          <ul>
+            <li>Working end to end on Windows 11 and Android 17.</li>
+            <li>Next: Windows installers (.msi, .exe and .zip) and a signed Play Store release.</li>
+            <li>Built with Claude Code as an AI pair programmer.</li>
           </ul>
         </div>
       </div>
