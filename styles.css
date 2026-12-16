@@ -308,6 +308,7 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 }
 .detail__close:hover { background: rgba(92, 225, 230, .15); border-color: rgba(92, 225, 230, .5); transform: rotate(90deg); }
 .detail__hero { width: 100%; max-height: 360px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 28px; }
+.detail__hero--card { max-height: none; aspect-ratio: 16 / 9; }
 .detail__title { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -.04em; margin-bottom: 16px;
   background: linear-gradient(100deg, #ffffff 0%, #e4d6ff 35%, #a98bf0 70%, var(--cyan) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .detail__lede { color: var(--muted); font-size: 1.08rem; max-width: 820px; margin: 0 0 34px; }
