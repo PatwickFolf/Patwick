@@ -51,12 +51,12 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 6px 30px rgba(110, 75, 176, .45));
 }
-.h1__dot { color: var(--amber); margin-left: -.08em; }
+.h1__dot { color: var(--cyan); margin-left: -.08em; }
 .hero__lede { max-width: 520px; margin: 20px 0 36px; color: var(--muted); font-size: 1.15rem; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
 .btn { display: inline-flex; align-items: center; padding: 13px 24px; border-radius: 10px; font-weight: 700; font-size: .95rem; transition: background .2s, border-color .2s, transform .2s; }
-.btn--primary { color: #24160a; background: var(--amber); }
-.btn--primary:hover { background: #f7c677; transform: translateY(-1px); }
+.btn--primary { color: #fff; background: linear-gradient(100deg, #6e4bb0, #8a66cf 55%, #4fb8c8); box-shadow: 0 8px 24px rgba(110, 75, 176, .35); }
+.btn--primary:hover { filter: brightness(1.12); box-shadow: 0 10px 28px rgba(92, 225, 230, .3); transform: translateY(-1px); }
 .btn--ghost { border: 1px solid var(--line); color: var(--text); }
 .btn--ghost:hover { border-color: var(--cyan); }
 
