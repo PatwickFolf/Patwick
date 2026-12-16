@@ -155,7 +155,7 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 .hero { text-align: center; }
 .hero::before { left: 50%; transform: translateX(-50%); }
 .hero__title { margin-inline: auto; }
-.hero__lede { margin: 24px auto 0; max-width: 640px; }
+.hero__lede { margin: 24px auto 0; max-width: 720px; }
 .chips, .actions { justify-content: center; }
 .section-title { justify-content: center; }
 .section-title::before { content: ""; flex: 1; height: 1px; background: linear-gradient(270deg, rgba(92, 225, 230, .6), rgba(110, 75, 176, .25) 40%, transparent); }
