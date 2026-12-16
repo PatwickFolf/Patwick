@@ -332,3 +332,6 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 
 /* Keep decorative glows from widening the page on phones */
 html, body { overflow-x: clip; }
+
+/* Colon after the main heading sits a touch further out than the period */
+.h1__dot--colon { margin-left: .02em; }
