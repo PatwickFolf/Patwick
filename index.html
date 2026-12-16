@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=d6d6cb0c">
+  <link rel="stylesheet" href="styles.css?v=293e0028">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -107,6 +107,16 @@
             <span class="tile__more">View details <span aria-hidden="true">→</span></span>
           </div>
         </button>
+
+        <button class="tile tile--e6" type="button" data-open="e6" aria-haspopup="dialog">
+          <div class="tile__art tile__art--e6" aria-hidden="true"><span class="e6-mark">e6</span></div>
+          <div class="tile__body">
+            <p class="project__meta">App · Android · In development</p>
+            <h3>e6</h3>
+            <p>A gallery and slideshow app built on an image board's public API. Designed for Android. Works best on tablets. Completely ad-free.</p>
+            <span class="tile__more">View details <span aria-hidden="true">→</span></span>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -146,6 +156,28 @@
           <div><span>Rendezvous</span><strong>STUN server</strong><small>Introduces the two, never relays the stream</small></div>
         </div>
       </div>
+    </dialog>
+
+    <!-- Detail: e6 -->
+    <dialog class="detail detail--e6" id="detail-e6" aria-labelledby="e6-title">
+      <button class="detail__close" type="button" aria-label="Close">×</button>
+      <p class="project__meta">App · Android · In development</p>
+      <h2 id="e6-title" class="detail__title">e6</h2>
+      <p class="detail__note"><b>18+</b><span>e6 browses an art site that includes adult content. Nothing adult is shown on this page.</span></p>
+      <p class="detail__lede">A gallery and slideshow app built on an image board's public API. Designed for Android. Works best on tablets. Completely ad-free.</p>
+
+      <h4>Highlights</h4>
+      <div class="e6-feats">
+        <div class="e6-feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg><strong>Slideshow</strong><p>Hands-free, with transitions. Videos play one after another.</p></div>
+        <div class="e6-feat"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg><strong>Media cache</strong><p>Pictures are saved to disk as downloaded. Videos stream and seek with range requests, and a repeat request joins the download already in progress.</p></div>
+        <div class="e6-feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5"/></svg><strong>Huge images</strong><p>A native tiled viewer that zooms all the way to 1:1.</p></div>
+        <div class="e6-feat"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><strong>Privacy</strong><p>An optional fingerprint lock, the login encrypted with an Android Keystore key, and no search history.</p></div>
+        <div class="e6-feat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><strong>Respectful client</strong><p>Stays under the site's rate limit and waits out its maintenance windows.</p></div>
+        <div class="e6-feat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 8l-4 4 4 4M15.5 8l4 4-4 4M13 6.5l-2 11"/></svg><strong>Built lean</strong><p>A plain HTML, CSS and JavaScript interface inside a small native Android app, built without Gradle.</p></div>
+      </div>
+
+      <h4>Status</h4>
+      <p class="e6-status">In development, not publicly released yet</p>
     </dialog>
 
     <section class="contact" id="contact">
@@ -222,7 +254,7 @@
   </script>
   <script>
     // Project detail dialogs
-    const dialogs = { pathwake: document.getElementById('detail-pathwake'), raw: document.getElementById('detail-raw') };
+    const dialogs = { pathwake: document.getElementById('detail-pathwake'), raw: document.getElementById('detail-raw'), e6: document.getElementById('detail-e6') };
     dialogs.access = dialogs.raw; // old #access links still work
     function openDetail(key) {
       const d = dialogs[key]; if (!d || d.open) return;
