@@ -103,7 +103,7 @@
           <div class="tile__body">
             <p class="project__meta">App · Android · Windows</p>
             <h3>Raw Remote Desktop</h3>
-            <p>Low-latency remote desktop that streams a Windows PC to an Android phone or tablet at up to 1440p and 120 fps, over its own encrypted protocol.</p>
+            <p>A remote desktop app that streams a Windows PC to an Android phone or tablet over its own encrypted connection.</p>
             <span class="tile__more">View details <span aria-hidden="true">→</span></span>
           </div>
         </button>
@@ -132,13 +132,7 @@
       <button class="detail__close" type="button" aria-label="Close">×</button>
       <p class="project__meta">App · Android · Windows</p>
       <h2 id="rrd-title" class="detail__title">Raw Remote Desktop</h2>
-      <p class="detail__lede">Raw Remote Desktop (RRD) streams a Windows PC to an Android phone or tablet with very low latency, at up to 2560×1440 and 120 fps. It's built from scratch with its own network protocol, with no WebRTC, Electron, Flutter or off-the-shelf streaming stack. Three programs share one protocol: a Windows host app, an Android client app and an optional rendezvous server.</p>
-
-      <div class="stats">
-        <div class="stat"><strong>120 fps</strong><span>at up to 2560×1440</span></div>
-        <div class="stat"><strong>0%</strong><span>packet loss, measured at 1440p / 120 fps on a home network</span></div>
-        <div class="stat"><strong>6,814</strong><span>automated test checks, all passing</span></div>
-      </div>
+      <p class="detail__lede">Raw Remote Desktop (RRD) lets you use a Windows PC from an Android phone or tablet. It's built from scratch with its own encrypted network protocol, and it's still in development.</p>
 
       <div class="detail__grid">
         <div class="project__media project__media--diagram" role="img" aria-label="Diagram: a Windows host streams encrypted UDP to an Android client; a rendezvous/STUN server helps them connect across NAT but never relays the stream">
@@ -160,7 +154,7 @@
         <div class="detail__sections">
           <h4>Highlights</h4>
           <ul>
-            <li>120 fps desktop streaming, with hardware encoding on the PC and hardware decoding on the tablet.</li>
+            <li>Desktop streaming with hardware encoding on the PC and hardware decoding on the tablet.</li>
             <li>Secure PIN pairing with modern cryptography (PAKE plus authenticated encryption).</li>
             <li>Works on the local network out of the box, and over the internet through NAT traversal.</li>
             <li>Full touch, keyboard, mouse, gamepad and microphone support.</li>
