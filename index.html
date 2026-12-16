@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=f0372a0c">
+  <link rel="stylesheet" href="styles.css?v=459ee366">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -47,6 +47,8 @@
     <i class="px px--v" style="left:98.3%;top:44.5%;width:3px;height:3px;animation-delay:-3.6s"></i>
     <b class="shoot shoot--l"></b>
     <b class="shoot shoot--r"></b>
+    <b class="shoot shoot--l shoot--2"></b>
+    <b class="shoot shoot--r shoot--2"></b>
   </div>
 
   <header class="header">
@@ -96,7 +98,7 @@
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></div>
             <div><span>Host</span><strong>Windows PC</strong><small>Captures the screen and encodes it on the GPU (NVENC / AMF / QSV)</small></div>
           </div>
-          <div class="link"><i></i><em>Encrypted UDP · Video, Opus audio, input</em></div>
+          <div class="link"><i><b class="packet"></b></i><em>Encrypted UDP · Video, Opus audio, input</em></div>
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
             <div><span>Client</span><strong>Android</strong><small>Hardware-decodes the stream and sends back touch, keyboard and gamepad input</small></div>
@@ -182,6 +184,19 @@
         button.disabled = false;
       }
     });
+  </script>
+  <script>
+    // Reveal-on-scroll animations
+    const revealEls = document.querySelectorAll('.section-title, .project, .contact__lede, .form');
+    revealEls.forEach(el => el.classList.add('reveal'));
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      revealEls.forEach(el => io.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('is-in'));
+    }
   </script>
 </body>
 </html>
