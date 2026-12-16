@@ -33,7 +33,7 @@ h1, h2, h3 { margin: 0; line-height: 1.1; letter-spacing: -.02em; }
 .nav a:hover { color: var(--text); }
 
 /* Hero */
-.hero { padding: 120px 0 140px; }
+.hero { padding: 70px 0 90px; }
 .hero { position: relative; }
 .hero::before { content: ""; position: absolute; left: -60px; top: 40px; width: 620px; height: 300px; z-index: -1;
   background: radial-gradient(closest-side, rgba(110, 75, 176, .45), rgba(92, 225, 230, .10) 60%, transparent);
@@ -54,7 +54,12 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
 .btn--ghost:hover { border-color: var(--cyan); }
 
 /* Sections */
-.section-title { font-size: 1.9rem; font-weight: 700; margin-bottom: 40px; }
+.section-title { display: flex; align-items: center; gap: 22px; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.04em; margin-bottom: 40px; }
+.section-title span {
+  background: linear-gradient(100deg, #ffffff 0%, #e4d6ff 45%, #a98bf0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.section-title::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(92, 225, 230, .6), rgba(110, 75, 176, .25) 40%, transparent); }
 .projects { padding: 40px 0 60px; display: grid; gap: 0; }
 .projects .section-title { margin-bottom: 10px; }
 
