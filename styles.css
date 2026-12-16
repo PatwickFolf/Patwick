@@ -242,3 +242,6 @@ h1 { font-size: clamp(4rem, 12vw, 9rem); font-weight: 800; letter-spacing: -.055
   .section-title.reveal::before, .section-title.reveal::after { transform: none; }
   .hero__title span:first-child, .section-title span, .logo .h1__name, .h1__dot, .btn--primary, .node, .packet { animation: none; }
 }
+
+/* Balanced hero heading */
+.hero__title { text-wrap: balance; }
