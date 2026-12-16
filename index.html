@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=a7dae4b4">
+  <link rel="stylesheet" href="styles.css?v=df9c63eb">
 </head>
 <body>
   <div class="sky" aria-hidden="true"></div>
@@ -45,6 +45,8 @@
     <i class="px px--w" style="left:96.0%;top:84.5%;width:6px;height:6px;animation-delay:-2.4s"></i>
     <i class="px px--c" style="left:91.5%;top:48.3%;width:4px;height:4px;animation-delay:-1.1s"></i>
     <i class="px px--v" style="left:98.3%;top:44.5%;width:3px;height:3px;animation-delay:-3.6s"></i>
+    <b class="shoot shoot--l"></b>
+    <b class="shoot shoot--r"></b>
   </div>
 
   <header class="header">
@@ -54,6 +56,7 @@
   <main id="top">
     <section class="hero">
       <h1 class="hero__title"><span>Game developer &amp; systems programmer</span><span class="h1__dot">.</span></h1>
+      <p class="hero__lede">I build games in Godot and real-time streaming software in C++ and Kotlin, from GPU video encoding and custom network protocols to native Android apps.</p>
       <ul class="chips" aria-label="Technologies">
         <li><img src="https://cdn.simpleicons.org/cplusplus/e4d6ff" alt="" width="16" height="16" loading="lazy">C++20</li>
         <li><img src="https://cdn.simpleicons.org/python/e4d6ff" alt="" width="16" height="16" loading="lazy">Python</li>
@@ -78,7 +81,12 @@
         <div class="project__body">
           <p class="project__meta">Game · Godot · In development</p>
           <h3>Codename Pathwake</h3>
-          <p>An original game currently in development. All assets will be human-made, and some of the code will be written with Claude Code.</p>
+          <p>An original game currently in development in the Godot engine.</p>
+          <ul>
+            <li>All art, music and other assets will be made by people, with no AI-generated assets</li>
+            <li>Some of the code will be written with the help of Claude Code</li>
+            <li>More details will be shared closer to release</li>
+          </ul>
         </div>
       </article>
 
@@ -86,28 +94,31 @@
         <div class="project__media project__media--diagram" role="img" aria-label="Diagram: a Windows host streams over UDP to an Android client; a rendezvous/STUN server connects the two across NAT">
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></div>
-            <div><span>Host</span><strong>Windows PC</strong><small>Capture · Encode (NVENC / AMF / QSV)</small></div>
+            <div><span>Host</span><strong>Windows PC</strong><small>Captures the screen and encodes it on the GPU (NVENC / AMF / QSV)</small></div>
           </div>
-          <div class="link"><i></i><em>UDP stream · Opus audio</em></div>
+          <div class="link"><i></i><em>Encrypted UDP · Video, Opus audio, input</em></div>
           <div class="node">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg></div>
-            <div><span>Client</span><strong>Android</strong><small>Decode · Display · Input</small></div>
+            <div><span>Client</span><strong>Android</strong><small>Hardware-decodes the stream and sends back touch, keyboard and gamepad input</small></div>
           </div>
           <div class="node node--mid">
             <div class="node__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="17" height="7" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
-            <div><span>Rendezvous</span><strong>STUN server</strong><small>Connects host and client across NAT</small></div>
+            <div><span>Rendezvous</span><strong>STUN server</strong><small>Helps the host and client find each other and connect directly across NAT</small></div>
           </div>
         </div>
         <div class="project__body">
           <p class="project__meta">Systems · C++20 · Kotlin</p>
           <h3>Project Access</h3>
-          <p>An ultra-low-latency remote desktop. A Windows host captures, encodes and streams the screen over a custom protocol to an Android client.</p>
+          <p>An ultra-low-latency remote desktop and game streaming system. A Windows host captures, encodes and streams its screen over a custom protocol to an Android client, which sends input back in real time.</p>
           <ul>
-            <li>Hardware video encoding on NVIDIA (NVENC), AMD (AMF) and Intel (QSV)</li>
-            <li>Custom streaming protocol over UDP, with unit tests and benchmarks</li>
-            <li>Virtual display driver for headless machines</li>
-            <li>Self-hostable rendezvous/STUN server for NAT traversal</li>
-            <li>Native Android client in Kotlin with Opus audio</li>
+            <li>Hardware video encoding in H.264, HEVC and AV1 on NVIDIA (NVENC), AMD (AMF) and Intel (QSV) GPUs, with 10-bit HDR and 4:4:4 color support</li>
+            <li>Custom UDP streaming protocol with Reed-Solomon forward error correction to recover lost packets without waiting for resends</li>
+            <li>End-to-end encryption with X25519 key exchange and ChaCha20-Poly1305 (libsodium)</li>
+            <li>Virtual display driver, so headless or monitor-less PCs can still be streamed</li>
+            <li>Keyboard, mouse and virtual gamepad input injection on the host</li>
+            <li>Automatic discovery on the local network via mDNS, plus a self-hostable rendezvous/STUN server for connecting over the internet</li>
+            <li>Native Android client in Kotlin and Jetpack Compose, using MediaCodec hardware decoding and shared C++ code over JNI</li>
+            <li>Protocol unit tests and benchmarks, built with CMake</li>
           </ul>
         </div>
       </article>
@@ -115,6 +126,7 @@
 
     <section class="contact" id="contact">
       <h2 class="section-title"><span>Contact</span></h2>
+      <p class="contact__lede">For job opportunities, collaborations or questions about my projects, send a message below and I'll reply by email.</p>
       <form class="form" action="https://formspree.io/f/xyejpgyr" method="POST">
         <div class="form__row">
           <label>Name
