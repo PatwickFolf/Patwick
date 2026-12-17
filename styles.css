@@ -379,3 +379,123 @@ main > .projects:first-child { padding-top: 90px; }
 .e6-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--e6-hex); box-shadow: 0 0 10px rgba(var(--e6), .8); }
 @media (max-width: 900px) { .e6-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .e6-feats { grid-template-columns: 1fr; } }
+
+/* ---------- Pathwake details: who makes it and how far along it is ---------- */
+.pw-feats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pw-feat { padding: 18px 18px 16px; border-radius: 14px; background: rgba(18, 12, 29, .7); border: 1px solid var(--line); transition: border-color .25s, transform .25s, box-shadow .25s; }
+.pw-feat:hover { border-color: rgba(92, 225, 230, .45); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
+.pw-feat svg { display: block; width: 22px; height: 22px; padding: 9px; box-sizing: content-box; margin-bottom: 12px; border-radius: 11px;
+  background: rgba(92, 225, 230, .08); border: 1px solid rgba(92, 225, 230, .3); fill: none; stroke: var(--cyan); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pw-feat:nth-child(even) svg { background: rgba(169, 139, 240, .1); border-color: rgba(169, 139, 240, .35); stroke: #c9a7ff; }
+.pw-feat--wide { grid-column: 1 / -1; }
+.pw-feat strong { display: block; margin-bottom: 4px; font-size: 1rem; }
+.pw-feat p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.pw-note { margin: 14px 0 0; color: var(--muted); font-size: .92rem; }
+.pw-stages { display: flex; margin: 6px 0 0; padding: 0; list-style: none; }
+.pw-stages li { position: relative; flex: 1; padding-top: 24px; font-size: .9rem; color: var(--muted); opacity: .6; }
+.pw-stages li::before { content: ""; position: absolute; top: 2px; left: 0; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); box-sizing: border-box; background: var(--bg); }
+.pw-stages li::after { content: ""; position: absolute; top: 7px; left: 18px; right: 6px; height: 2px; border-radius: 2px; background: var(--line); }
+.pw-stages li:last-child::after { display: none; }
+.pw-stages .is-now { opacity: 1; font-weight: 700; color: var(--cyan); }
+.pw-stages .is-now::before { border-color: var(--cyan); background: var(--cyan); animation: dot-pulse-ring 2.4s ease-in-out infinite; }
+.pw-stages .is-now::after { background: linear-gradient(90deg, var(--cyan), var(--line)); }
+@keyframes dot-pulse-ring { 0%, 100% { box-shadow: 0 0 0 0 rgba(92, 225, 230, 0); } 50% { box-shadow: 0 0 12px 2px rgba(92, 225, 230, .7); } }
+@media (max-width: 600px) { .pw-feats { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .pw-stages .is-now::before { animation: none; } }
+
+
+/* RRD card: the phone's badge is purple */
+.mini__node:last-child { background: rgba(169, 139, 240, .12); border-color: rgba(169, 139, 240, .5); }
+
+
+/* ---------- Above the projects: a pixel night landscape in the title card's colors ---------- */
+.banner { position: relative; height: 190px; margin-top: -8px; overflow: hidden; pointer-events: none; }
+.banner i { position: absolute; background: #c9a7ff; opacity: .6; }
+.banner i.c { background: var(--cyan); }
+.banner i.d { background: #8269aa; }
+.banner__moon { position: absolute; top: 18px; right: max(32px, calc(50% - 600px)); width: 36px; height: 36px; background: #e9dcff;
+  clip-path: polygon(30% 0, 70% 0, 70% 10%, 90% 10%, 90% 30%, 100% 30%, 100% 70%, 90% 70%, 90% 90%, 70% 90%, 70% 100%, 30% 100%, 30% 90%, 10% 90%, 10% 70%, 0 70%, 0 30%, 10% 30%, 10% 10%, 30% 10%);
+  filter: drop-shadow(0 0 14px rgba(233, 220, 255, .6)); animation: moon-bob 8s ease-in-out infinite; }
+.banner__moon::before, .banner__moon::after { content: ""; position: absolute; background: #c9b4f2; }
+.banner__moon::before { left: 50%; top: 30%; width: 20%; height: 20%; }
+.banner__moon::after { left: 30%; top: 60%; width: 10%; height: 10%; }
+@keyframes moon-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.banner__hills { position: absolute; left: 0; right: 0; bottom: 0;
+  -webkit-mask: linear-gradient(180deg, #000 45%, transparent); mask: linear-gradient(180deg, #000 45%, transparent); }
+.banner__hills svg { display: block; width: 200%; height: auto; animation: hills-drift 160s linear infinite; }
+.banner__hills svg + svg { position: absolute; left: 0; bottom: 0; animation-duration: 90s; }
+@keyframes hills-drift { to { transform: translateX(-50%); } }
+@media (max-width: 640px) { .banner { height: 120px; } .banner__moon { width: 26px; height: 26px; } }
+@media (prefers-reduced-motion: reduce) { .banner__moon, .banner__hills svg { animation: none; } }
+
+/* ---------- Card auras: a soft glow in each project's colors that slowly breathes ---------- */
+.tile { --aura-1: rgba(92, 225, 230, .16); --aura-2: rgba(169, 139, 240, .16); animation: aura 5s ease-in-out infinite alternate; }
+.tile[data-open="raw"] { --aura-1: rgba(92, 225, 230, .14); --aura-2: rgba(169, 139, 240, .2); animation-delay: -1.7s; }
+.tile--e6 { --aura-1: rgba(183, 123, 255, .2); --aura-2: rgba(37, 99, 235, .2); animation-delay: -3.4s; }
+.tile:hover, .tile:focus-visible { --aura-1: rgba(92, 225, 230, .3); --aura-2: rgba(169, 139, 240, .3); }
+.tile[data-open="raw"]:hover, .tile[data-open="raw"]:focus-visible { --aura-1: rgba(92, 225, 230, .26); --aura-2: rgba(169, 139, 240, .34); }
+.tile--e6:hover, .tile--e6:focus-visible { --aura-1: rgba(183, 123, 255, .34); --aura-2: rgba(37, 99, 235, .34); }
+@keyframes aura {
+  from { box-shadow: 0 0 28px var(--aura-1), 0 0 70px var(--aura-2); }
+  to { box-shadow: 0 0 44px var(--aura-1), 0 0 110px var(--aura-2); }
+}
+@media (prefers-reduced-motion: reduce) { .tile { animation: none; box-shadow: 0 0 36px var(--aura-1), 0 0 90px var(--aura-2); } }
+
+/* ---------- e6 app icon (the real launcher icon: purple to cyan with a play triangle) ---------- */
+.app-icon { display: block; width: 124px; height: 124px; border-radius: 28px;
+  filter: drop-shadow(0 10px 30px rgba(162, 89, 255, .35)) drop-shadow(0 0 24px rgba(34, 211, 238, .25));
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.tile--e6:hover .app-icon, .tile--e6:focus-visible .app-icon { transform: scale(1.06) rotate(-3deg); }
+
+/* ---------- e6 popup: more blue inside ---------- */
+.detail--e6 { background:
+    radial-gradient(70% 45% at 30% 0%, rgba(37, 99, 235, .26), transparent 70%),
+    radial-gradient(60% 40% at 100% 100%, rgba(34, 211, 238, .12), transparent 70%),
+    linear-gradient(180deg, #19183a, #120f26); }
+.detail--e6 .e6-feat { background: rgba(18, 22, 54, .72); border-color: rgba(59, 130, 246, .22); }
+.detail--e6 .e6-feat:hover { border-color: rgba(34, 211, 238, .5); }
+.detail--e6 .e6-feat:nth-child(even) svg { background: rgba(59, 130, 246, .12); border-color: rgba(96, 165, 250, .4); stroke: #7cb8ff; }
+.detail--e6 .e6-status { background: rgba(37, 99, 235, .12); border-color: rgba(96, 165, 250, .3); }
+
+/* The e6 icon floats: a slow bob with a slight tilt */
+.icon-float { display: block; animation: icon-bob 5s ease-in-out infinite; }
+@keyframes icon-bob { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(3deg); } }
+@media (prefers-reduced-motion: reduce) { .icon-float { animation: none; } }
+
+/* RRD popup: the Android badge is purple, matching the card */
+.link + .node .node__icon { background: rgba(169, 139, 240, .12); border-color: rgba(169, 139, 240, .5); }
+
+/* RRD popup: the STUN server is accented with both purple and cyan */
+.node--mid { border-color: rgba(169, 139, 240, .5) rgba(92, 225, 230, .5) rgba(92, 225, 230, .5) rgba(169, 139, 240, .5);
+  background: linear-gradient(100deg, rgba(169, 139, 240, .09), rgba(18, 12, 29, .5) 45%, rgba(92, 225, 230, .08)); animation-name: node-glow-mix; }
+.node--mid span { background: linear-gradient(90deg, #b89cf5, var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.node--mid .node__icon { background: linear-gradient(135deg, rgba(169, 139, 240, .18), rgba(92, 225, 230, .16));
+  border-color: rgba(169, 139, 240, .5) rgba(92, 225, 230, .5) rgba(92, 225, 230, .5) rgba(169, 139, 240, .5); }
+.node--mid .node__icon svg rect:first-of-type { stroke: #b89cf5; }
+.node--mid .node__icon svg rect:last-of-type, .node--mid .node__icon svg path { stroke: var(--cyan); }
+@keyframes node-glow-mix { 0%, 100% { box-shadow: none; } 12% { box-shadow: 0 0 0 1px rgba(169, 139, 240, .4), 0 0 24px rgba(169, 139, 240, .18); } 24% { box-shadow: 0 0 0 1px rgba(92, 225, 230, .4), 0 0 24px rgba(92, 225, 230, .18); } 38% { box-shadow: none; } }
+
+/* E6 card art: purple-led backdrop with just a touch of cyan */
+.tile__art--e6 { background:
+    radial-gradient(50% 55% at 50% 50%, rgba(162, 89, 255, .28), transparent 70%),
+    radial-gradient(45% 45% at 85% 90%, rgba(34, 211, 238, .14), transparent 70%),
+    radial-gradient(90% 90% at 50% 30%, rgba(110, 60, 190, .42), rgba(18, 12, 29, .95)); }
+
+/* Banner: long pixel clouds drifting across the sky */
+.banner__cloud { position: absolute; left: 0; height: auto; animation: cloud-drift 120s linear infinite; will-change: transform; }
+@keyframes cloud-drift { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@media (max-width: 640px) { .banner__cloud { max-width: 240px; } }
+@media (prefers-reduced-motion: reduce) { .banner__cloud { animation: none; } }
+
+/* ---------- Social links in the contact section ---------- */
+.socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin: -12px 0 36px; }
+.social { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 14px; border-radius: 12px; color: var(--hover); text-decoration: none;
+  font-size: .92rem; font-weight: 600; background: color-mix(in srgb, var(--hover) 9%, transparent); border: 1px solid color-mix(in srgb, var(--hover) 40%, transparent);
+  transition: color .25s, border-color .25s, background-color .25s, transform .25s, box-shadow .25s; }
+.social svg { flex: none; width: 19px; height: 19px; fill: currentColor; }
+.social span { color: var(--text); }
+.social:hover, .social:focus-visible { transform: translateY(-2px); outline: none; border-color: var(--hover);
+  background: color-mix(in srgb, var(--hover) 18%, transparent); box-shadow: 0 6px 20px color-mix(in srgb, var(--hover) 30%, transparent); }
+.social--bsky { --hover: #3d9bff; }
+.social--x { --hover: #5ce1e6; }
+.social--gh { --hover: #b77bff; }
