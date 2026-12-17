@@ -499,3 +499,32 @@ main > .projects:first-child { padding-top: 90px; }
 .social--bsky { --hover: #3d9bff; }
 .social--x { --hover: #5ce1e6; }
 .social--gh { --hover: #b77bff; }
+
+/* ---------- Popups sized to fit without scrolling ---------- */
+.detail { padding: 34px 44px 38px; }
+.detail .detail__lede { margin-bottom: 22px; }
+.detail h4 { margin: 22px 0 10px; }
+.detail__note { margin-bottom: 16px; }
+/* Compact tiles: icon and title on one line, text below */
+.e6-feat, .pw-feat { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 14px 16px; }
+.e6-feat svg, .pw-feat svg { margin-bottom: 0; padding: 7px; }
+.e6-feat strong, .pw-feat strong { margin-bottom: 0; }
+.e6-feat p, .pw-feat p { grid-column: 1 / -1; margin-top: 8px; }
+/* Pathwake: title card beside the intro, people tiles in three columns */
+.pw-top { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.pw-top .detail__hero { margin: 0; }
+.pw-top .detail__lede { margin-bottom: 0; }
+.pw-feats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pw-feat--wide { grid-column: span 2; }
+.pw-note { margin-top: 10px; }
+@media (max-width: 860px) {
+  .pw-top { grid-template-columns: 1fr; gap: 20px; }
+  .pw-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pw-feat--wide { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) { .pw-feats { grid-template-columns: 1fr; } .detail { padding: 30px 22px 30px; } }
+#detail-pathwake h4 { margin: 18px 0 9px; }
+#detail-pathwake .pw-feat { padding: 12px 14px; }
+#detail-pathwake .pw-feat p { margin-top: 6px; }
+#detail-pathwake .pw-note { margin-top: 8px; }
+#detail-pathwake .pw-top { gap: 28px; }
