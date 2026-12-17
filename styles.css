@@ -697,3 +697,14 @@ main > .projects:first-child { padding-top: 90px; }
 @media (max-width: 440px) {
   .project__meta { letter-spacing: .07em; }
 }
+
+/* Footer */
+.footer { position: relative; border-top: 0; text-align: center; letter-spacing: .04em; }
+.footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, #9a64ff 30%, #60a5fa 55%, #22d3ee 70%, transparent); opacity: .7; }
+.footer p { display: inline-flex; align-items: baseline; gap: .4em; font-size: .9rem; }
+.footer__c { color: #b77bff; }
+.footer__name { font-weight: 800; letter-spacing: .06em;
+  background: linear-gradient(100deg, #cf96ff, #9a64ff 45%, #60a5fa 70%, #22d3ee);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 10px rgba(154, 100, 255, .35)); }
