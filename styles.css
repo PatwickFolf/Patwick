@@ -691,3 +691,5 @@ main > .projects:first-child { padding-top: 90px; }
 @keyframes plane-fly { 0% { transform: none; opacity: 1; } 60% { transform: translate(14px, -14px); opacity: 0; } 61% { transform: translate(-10px, 10px); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @media (max-width: 600px) { .contact .form { padding: 24px 18px 20px; } }
 @media (prefers-reduced-motion: reduce) { .form__spark, .form__send svg { animation: none !important; } }
+.e6-stages .is-done::before { border-color: #b77bff; background: rgba(183, 123, 255, .35); }
+.e6-stages .is-done::after { background: linear-gradient(90deg, #b77bff, #60a5fa); opacity: .8; }
